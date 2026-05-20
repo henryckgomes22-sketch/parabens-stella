@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabéns Stella!</title>
+    <style>
+        /* Define o fundo preto e esconde barras de rolagem */
+        body {
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none; /* Evita selecionar o texto ao clicar rápido */
+            -webkit-user-select: none;
+        }
+
+        /* Estilização do morango central */
+        .morango {
+            font-size: 24px; /* Tamanho pequeno para o emoji */
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        /* Estilização das mensagens flutuantes */
+        .mensagem {
+            position: absolute;
+            color: #FF0000; /* Fonte vermelha */
+            font-weight: bold;
+            font-size: 1.2rem;
+            pointer-events: none; /* Garante que o clique passe através do texto */
+            animation: surgirESumir 1.5s ease-out forwards;
+            white-space: nowrap;
+        }
+
+        /* Animação para a mensagem subir e desaparecer */
+        @keyframes surgirESumir {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            15% {
+                opacity: 1;
+                transform: translate(-50%, -100%) scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -300%) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="morango">🍓</div>
+
+    <script>
+        // Função que cria a mensagem na posição do toque/clique
+        function criarMensagem(event) {
+            // Cria o elemento de texto
+            const mensagem = document.createElement('div');
+            mensagem.className = 'mensagem';
+            mensagem.innerText = 'Parabéns Stella🎉';
+
+            // Detecta a posição do clique (suporta mouse e telas de toque)
+            let clienteX, clienteY;
+            if (event.touches && event.touches.length > 0) {
+                clienteX = event.touches[0].clientX;
+                clienteY = event.touches[0].clientY;
+            } else {
+                clienteX = event.clientX;
+                clienteY = event.clientY;
+            }
+
+            // Define a posição exata do texto na tela
+            mensagem.style.left = `${clienteX}px`;
+            mensagem.style.top = `${clienteY}px`;
+
+            // Adiciona a mensagem ao corpo da página
+            document.body.appendChild(mensagem);
+
+            // Remove o elemento após o fim da animação para manter o site leve e seguro
+            setTimeout(() => {
+                mensagem.remove();
+            }, 1500);
+        }
+
+        // Ouvintes de eventos para cliques do mouse e toques em telas mobile
+        window.addEventListener('click', criarMensagem);
+        window.addEventListener('touchstart', criarMensagem, { passive: true });
+    </script>
+
+</body>
+</html>
